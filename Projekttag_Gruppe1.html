@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geheimnisvolles Rätsel - Gruppe 2</title>
+    <!-- Konfetti-Bibliothek für den Siegerbildschirm -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        :root {
+            --primary: #2b7a78;
+            --bg-color: #def2f1;
+            --card-bg: #ffffff;
+            --hover-bg: #e8f4f4;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+            color: #17252a;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary);
+            margin-top: 20px;
+        }
+
+        .description {
+            text-align: center;
+            font-size: 1.1em;
+            margin-bottom: 20px;
+            padding: 0 15px;
+        }
+
+        /* Bilder-Galerie (Aufgaben) */
+        .gallery {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+            padding: 20px;
+            padding-bottom: 150px; /* Platz für die fixierte Leiste unten */
+        }
+
+        .task-card {
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            max-width: 800px;
+            width: 90%;
+        }
+
+        .task-card h2 {
+            margin: 0 0 15px 0;
+            font-size: 1.5em;
+            color: var(--primary);
+            text-align: center;
+            border-bottom: 2px solid var(--bg-color);
+            padding-bottom: 10px;
+        }
+
+        .task-card img {
+            max-width: 100%;
+            border-radius: 10px;
+            height: auto;
+            display: block;
+            margin: 0 auto 20px auto;
+        }
+
+        /* Multiple Choice Grid */
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+        }
+
+        .option-btn {
+            background-color: white;
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            padding: 12px 15px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #17252a;
+        }
+
+        .option-btn:hover {
+            background-color: var(--hover-bg);
+            transform: translateY(-2px);
+        }
+
+        .option-btn.selected {
+            background-color: var(--primary);
+            color: white;
+            font-weight: bold;
+        }
+
+        .option-letter {
+            background: rgba(0,0,0,0.1);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        /* Fixierte Lösungsleiste am unteren Rand */
+        .solution-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px 0;
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.15);
+            text-align: center;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            backdrop-filter: blur(5px);
+            z-index: 100;
+        }
+
+        .solution-title {
+            margin: 0 0 10px 0;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .inputs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .letter-input {
+            width: 40px;
+            height: 50px;
+            font-size: 24px;
+            text-align: center;
+            text-transform: uppercase;
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            font-weight: bold;
+            color: #17252a;
+            outline: none;
+            transition: all 0.2s;
+            background: white;
+        }
+
+        .letter-input:focus {
+            border-color: #17252a;
+            box-shadow: 0 0 8px rgba(43, 122, 120, 0.5);
+            transform: scale(1.05);
+        }
+
+        /* Siegerbildschirm */
+        #victory-screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-color: var(--card-bg);
+            text-align: center;
+            padding: 20px;
+        }
+
+        .trophy {
+            font-size: 100px;
+            animation: bounce 1.5s infinite;
+            margin-bottom: 20px;
+        }
+
+        #victory-screen h1 {
+            font-size: 3em;
+            color: #f39c12;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        #victory-screen p {
+            font-size: 1.5em;
+            color: #7f8c8d;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-30px); }
+            60% { transform: translateY(-15px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="game-container">
+        <h1>🔍 Finde das Lösungswort! (Gruppe 2)</h1>
+        <p class="description">Löse die 7 Aufgaben. Klicke auf die richtige Antwort, um den Buchstaben zu sammeln.</p>
+
+        <div class="gallery">
+            
+            <!-- AUFGABE 1 -->
+            <div class="task-card" data-task-index="0">
+                <h2>Aufgabe 1</h2>
+                <img src="AB1_G2.jfif" alt="Aufgabe 1">
+                <div class="options-grid">
+                    <button class="option-btn" data-letter="A"><span>180 kg</span> <span class="option-letter">A</span></button>
+                    <!-- Richtige Lösung: R -->
+                    <button class="option-btn" data-letter="R"><span>225 kg</span> <span class="option-letter">R</span></button>
+                    <button class="option-btn" data-letter="C"><span>200 kg</span> <span class="option-letter">C</span></button>
+                    <button class="option-btn" data-letter="B"><span>150 kg</span> <span class="option-letter">B</span></button>
+                    <button class="option-btn" data-letter="D"><span>240 kg</span> <span class="option-letter">D</span></button>
+                    <button class="option-btn" data-letter="F"><span>120 kg</span> <span class="option-letter">F</span></button>
+                    <button class="option-btn" data-letter="X"><span>90 kg</span> <span class="option-letter">X</span></button>
+                    <button class="option-btn" data-letter="G"><span>300 kg</span> <span class="option-letter">G</span></button>
+                </div>
+            </div>
+
+            <!-- AUFGABE 2 -->
+            <div class="task-card" data-task-index="1">
+                <h2>Aufgabe 2</h2>
+                <img src="AB2_G2.jfif" alt="Aufgabe 2">
+                <div class="options-grid">
+                    <button class="option-btn" data-letter="U"><span>Antwort 1</span> <span class="option-letter">U</span></button>
+                    <button class="option-btn" data-letter="I"><span>Antwort 2</span> <span class="option-letter">I</span></button>
+                    <button class="option-btn" data-letter="Y"><span>Antwort 3</span> <span class="option-letter">Y</span></button>
+                    <!-- Richtige Lösung: E -->
+                    <button class="option-btn" data-letter="E"><span>Antwort 4</span> <span class="option-letter">E</span></button>
+                    <button class="option-btn" data-letter="M"><span>Antwort 5</span> <span class="option-letter">M</span></button>
+                    <button class="option-btn" data-letter="N"><span>Antwort 6</span> <span class="option-letter">N</span></button>
+                    <button class="option-btn" data-letter="L"><span>Antwort 7</span> <span class="option-letter">L</span></button>
+                    <button class="option-btn" data-letter="K"><span>Antwort 8</span> <span class="option-letter">K</span></button>
+                </div>
+            </div>
+
+            <!-- AUFGABE 3 -->
+            <div class="task-card" data-task-index="2">
+                <h2>Aufgabe 3</h2>
+                <img src="AB3_G2.jfif" alt="Aufgabe 3">
+                <div class="options-grid">
+                    <button class="option-btn" data-letter="A"><span>Antwort 1</span> <span class="option-letter">A</span></button>
+                    <!-- Richtige Lösung: T -->
+                    <button class="option-btn" data-letter="T"><span>Antwort 2</span> <span class="option-letter">T</span></button>
+                    <button class="option-btn" data-letter="C"><span>Antwort 3</span> <span class="option-letter">C</span></button>
+                    <button class="option-btn" data-letter="K"><span>Antwort 4</span> <span class="option-letter">K</span></button>
+                    <button class="option-btn" data-letter="O"><span>Antwort 5</span> <span class="option-letter">O</span></button>
+                    <button class="option-btn" data-letter="F"><span>Antwort 6</span> <span class="option-letter">F</span></button>
+                    <button class="option-btn" data-letter="Z"><span>Antwort 7</span> <span class="option-letter">Z</span></button>
+                    <button class="option-btn" data-letter="H"><span>Antwort 8</span> <span class="option-letter">H</span></button>
+                </div>
+            </div>
+
+            <!-- AUFGABE 4 -->
+            <div class="task-card" data-task-index="3">
+                <h2>Aufgabe 4</h2>
+                <img src="AB4_G2.jfif" alt="Aufgabe 4">
+                <div class="options-grid">
+                    <button class="option-btn" data-letter="Q"><span>Antwort 1</span> <span class="option-letter">Q</span></button>
+                    <button class="option-btn" data-letter="W"><span>Antwort 2</span> <span class="option-letter">W</span></button>
+                    <button class="option-btn" data-letter="P"><span>Antwort 3</span> <span class="option-letter">P</span></button>
+                    <button class="option-btn" data-letter="S"><span>Antwort 4</span> <span class="option-letter">S</span></button>
+                    <!-- Richtige Lösung: T -->
+                    <button class="option-btn" data-letter="T"><span>Antwort 5</span> <span class="option-letter">T</span></button>
+                    <button class="option-btn" data-letter="V"><span>Antwort 6</span> <span class="option-letter">V</span></button>
+                    <button class="option-btn" data-letter="B"><span>Antwort 7</span> <span class="option-letter">B</span></button>
+                    <button class="option-btn" data-letter="X"><span>Antwort 8</span> <span class="option-letter">X</span></button>
+                </div>
+            </div>
+
+            <!-- AUFGABE 5 -->
+            <div class="task-card" data-task-index="4">
+                <h2>Aufgabe 5</h2>
+                <img src="AB5_G2.jfif" alt="Aufgabe 5">
+                <div class="options-grid">
+                    <!-- Richtige Lösung: U -->
+                    <button class="option-btn" data-letter="U"><span>Antwort 1</span> <span class="option-letter">U</span></button>
+                    <button class="option-btn" data-letter="B"><span>Antwort 2</span> <span class="option-letter">B</span></button>
+                    <button class="option-btn" data-letter="I"><span>Antwort 3</span> <span class="option-letter">I</span></button>
+                    <button class="option-btn" data-letter="C"><span>Antwort 4</span> <span class="option-letter">C</span></button>
+                    <button class="option-btn" data-letter="D"><span>Antwort 5</span> <span class="option-letter">D</span></button>
+                    <button class="option-btn" data-letter="E"><span>Antwort 6</span> <span class="option-letter">E</span></button>
+                    <button class="option-btn" data-letter="F"><span>Antwort 7</span> <span class="option-letter">F</span></button>
+                    <button class="option-btn" data-letter="J"><span>Antwort 8</span> <span class="option-letter">J</span></button>
+                </div>
+            </div>
+
+            <!-- AUFGABE 6 -->
+            <div class="task-card" data-task-index="5">
+                <h2>Aufgabe 6</h2>
+                <img src="AB6_G2.jfif" alt="Aufgabe 6">
+                <div class="options-grid">
+                    <button class="option-btn" data-letter="H"><span>Antwort 1</span> <span class="option-letter">H</span></button>
+                    <button class="option-btn" data-letter="I"><span>Antwort 2</span> <span class="option-letter">I</span></button>
+                    <button class="option-btn" data-letter="M"><span>Antwort 3</span> <span class="option-letter">M</span></button>
+                    <button class="option-btn" data-letter="K"><span>Antwort 4</span> <span class="option-letter">K</span></button>
+                    <button class="option-btn" data-letter="L"><span>Antwort 5</span> <span class="option-letter">L</span></button>
+                    <!-- Richtige Lösung: N -->
+                    <button class="option-btn" data-letter="N"><span>Antwort 6</span> <span class="option-letter">N</span></button>
+                    <button class="option-btn" data-letter="F"><span>Antwort 7</span> <span class="option-letter">F</span></button>
+                    <button class="option-btn" data-letter="O"><span>Antwort 8</span> <span class="option-letter">O</span></button>
+                </div>
+            </div>
+
+            <!-- AUFGABE 7 -->
+            <div class="task-card" data-task-index="6">
+                <h2>Aufgabe 7</h2>
+                <img src="AB7_G2.jfif" alt="Aufgabe 7">
+                <div class="options-grid">
+                    <button class="option-btn" data-letter="P"><span>Antwort 1</span> <span class="option-letter">P</span></button>
+                    <button class="option-btn" data-letter="Q"><span>Antwort 2</span> <span class="option-letter">Q</span></button>
+                    <button class="option-btn" data-letter="L"><span>Antwort 3</span> <span class="option-letter">L</span></button>
+                    <button class="option-btn" data-letter="S"><span>Antwort 4</span> <span class="option-letter">S</span></button>
+                    <button class="option-btn" data-letter="Z"><span>Antwort 5</span> <span class="option-letter">Z</span></button>
+                    <!-- Richtige Lösung: G -->
+                    <button class="option-btn" data-letter="G"><span>Antwort 6</span> <span class="option-letter">G</span></button>
+                    <button class="option-btn" data-letter="V"><span>Antwort 7</span> <span class="option-letter">V</span></button>
+                    <button class="option-btn" data-letter="W"><span>Antwort 8</span> <span class="option-letter">W</span></button>
+                </div>
+            </div>
+            
+        </div>
+
+        <div class="solution-container">
+            <p class="solution-title">Dein Lösungswort:</p>
+            <div class="inputs">
+                <input type="text" maxlength="1" class="letter-input">
+                <input type="text" maxlength="1" class="letter-input">
+                <input type="text" maxlength="1" class="letter-input">
+                <input type="text" maxlength="1" class="letter-input">
+                <input type="text" maxlength="1" class="letter-input">
+                <input type="text" maxlength="1" class="letter-input">
+                <input type="text" maxlength="1" class="letter-input">
+            </div>
+        </div>
+    </div>
+
+    <!-- Siegerbildschirm -->
+    <div id="victory-screen">
+        <div class="trophy">🏆</div>
+        <h1>SUPER GEMACHT!</h1>
+        <p>Du hast alle Aufgaben der Gruppe 2 richtig gelöst!</p>
+    </div>
+
+    <script>
+        // LÖSUNGSWORT FÜR GRUPPE 2
+        const LÖSUNGSWORT = "RETTUNG";
+
+        const inputs = document.querySelectorAll('.letter-input');
+        const taskCards = document.querySelectorAll('.task-card');
+
+        // Logik für die Antwort-Buttons
+        taskCards.forEach(card => {
+            const index = card.getAttribute('data-task-index');
+            const buttons = card.querySelectorAll('.option-btn');
+
+            buttons.forEach(button => {
+                button.addEventListener('click', () => {
+                    buttons.forEach(b => b.classList.remove('selected'));
+                    button.classList.add('selected');
+                    
+                    const letter = button.getAttribute('data-letter');
+                    inputs[index].value = letter;
+                    
+                    checkWinCondition();
+                });
+            });
+        });
+
+        // Manuelle Eingabe per Tastatur
+        inputs.forEach((input, index) => {
+            input.addEventListener('input', (e) => {
+                input.value = input.value.toUpperCase(); 
+                if (input.value.length === 1 && index < inputs.length - 1) {
+                    inputs[index + 1].focus();
+                }
+                checkWinCondition();
+            });
+
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && input.value === '' && index > 0) {
+                    inputs[index - 1].focus();
+                }
+            });
+        });
+
+        function checkWinCondition() {
+            let aktuellesWort = Array.from(inputs).map(i => i.value).join('');
+            
+            if (aktuellesWort === LÖSUNGSWORT) {
+                document.getElementById('game-container').style.display = 'none';
+                document.getElementById('victory-screen').style.display = 'flex';
+                startConfetti();
+            }
+        }
+
+        function startConfetti() {
+            let duration = 5 * 1000;
+            let end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 5, angle: 60, spread: 55, origin: { x: 0 },
+                    colors: ['#2b7a78', '#3aafa9', '#def2f1', '#f39c12']
+                });
+                confetti({
+                    particleCount: 5, angle: 120, spread: 55, origin: { x: 1 },
+                    colors: ['#2b7a78', '#3aafa9', '#def2f1', '#f39c12']
+                });
+                if (Date.now() < end) { requestAnimationFrame(frame); }
+            }());
+        }
+    </script>
+
+</body>
+</html>

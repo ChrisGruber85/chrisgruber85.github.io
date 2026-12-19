@@ -1,0 +1,2473 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prüfung: Die Uhrzeit auf Deutsch</title>
+  <style>
+    /* =========================================================
+       DESIGN-TOKENS & BASISSTYLES
+       ========================================================= */
+    :root {
+      --blue: #1d4ed8;
+      --blue-hover: #1e40af;
+      --blue-light: #eff6ff;
+      --blue-border: #bfdbfe;
+
+      --green: #15803d;
+      --green-bg: #f0fdf4;
+      --green-border: #86efac;
+
+      --red: #b91c1c;
+      --red-bg: #fef2f2;
+      --red-border: #fca5a5;
+
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================
+       KARTEN & BUTTONS
+       ========================================================= */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      min-height: 44px;
+    }
+
+    .btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-alt);
+      border-color: #94a3b8;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #ffffff;
+      border-color: var(--blue);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--blue-hover);
+      border-color: var(--blue-hover);
+    }
+
+    .btn-success {
+      background: var(--green);
+      color: #ffffff;
+      border-color: var(--green);
+    }
+    .btn-success:hover:not(:disabled) {
+      background: #166534;
+      border-color: #166534;
+    }
+
+    .btn-outline {
+      background: var(--blue-light);
+      color: var(--blue);
+      border-color: var(--blue-border);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background: #dbeafe;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.86rem;
+      min-height: 36px;
+    }
+
+    .btn-lg {
+      padding: 13px 26px;
+      font-size: 1.05rem;
+    }
+
+    /* =========================================================
+       STARTBILDSCHIRM
+       ========================================================= */
+    .start-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .start-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 12px;
+      border-radius: 14px;
+      background: var(--blue-light);
+      border: 1px solid var(--blue-border);
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .start-icon svg {
+      width: 30px;
+      height: 30px;
+    }
+
+    .start-header h1 {
+      font-size: clamp(1.45rem, 3.2vw, 2rem);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .start-header p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .req-star {
+      color: var(--red);
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      outline: none;
+      background: #fff;
+      color: var(--text);
+      transition: border-color 0.15s;
+    }
+
+    .form-input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    .form-input.invalid {
+      border-color: var(--red);
+    }
+
+    .inline-error {
+      margin-top: 6px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--red);
+    }
+
+    .overview-table-wrap {
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .overview-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+
+    .overview-table th,
+    .overview-table td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .overview-table th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .overview-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .overview-table tfoot td {
+      background: var(--blue-light);
+      font-weight: 800;
+      color: var(--blue);
+      border-top: 1px solid var(--blue-border);
+    }
+
+    .text-right {
+      text-align: right !important;
+    }
+
+    .notice-box {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-left: 4px solid var(--amber);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      font-size: 0.92rem;
+      color: #78350f;
+      margin-bottom: 20px;
+    }
+
+    .notice-box.error {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      border-left-color: var(--red);
+      color: #7f1d1d;
+    }
+
+    .notice-box.success {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      border-left-color: var(--green);
+      color: #14532d;
+    }
+
+    /* =========================================================
+       STICKY FORTSCHRITTSLEISTE
+       ========================================================= */
+    .sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #cbd5e1;
+      box-shadow: var(--shadow-sm);
+      padding: 10px 16px;
+    }
+
+    .sticky-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sticky-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sticky-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid #e2e8f0;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .meta-pill.progress {
+      background: var(--blue-light);
+      color: var(--blue);
+      border-color: var(--blue-border);
+    }
+
+    .quick-nav {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .nav-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .nav-pill:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+      background: var(--blue-light);
+    }
+
+    /* =========================================================
+       PRÜFUNGSTEILE & AUFGABENKARTEN
+       ========================================================= */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 28px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #cbd5e1;
+      scroll-margin-top: 112px;
+    }
+
+    .section-header h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .section-badge {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--blue-light);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--blue-border);
+    }
+
+    .task-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px;
+      border: 2px solid #e2e8f0;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+      scroll-margin-top: 112px;
+    }
+
+    .task-card.state-correct {
+      border-color: var(--green);
+      background: var(--green-bg);
+    }
+
+    .task-card.state-partial {
+      border-color: var(--amber);
+      background: var(--amber-bg);
+    }
+
+    .task-card.state-wrong {
+      border-color: var(--red);
+      background: var(--red-bg);
+    }
+
+    .task-card.state-unanswered {
+      border-color: #94a3b8;
+      background: #f8fafc;
+    }
+
+    .task-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .task-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--text-muted);
+    }
+
+    .status-badge {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid #e2e8f0;
+      color: var(--text-muted);
+    }
+
+    .status-badge.ok {
+      background: #dcfce7;
+      color: var(--green);
+      border-color: var(--green-border);
+    }
+
+    .status-badge.partial {
+      background: #fef3c7;
+      color: var(--amber);
+      border-color: var(--amber-border);
+    }
+
+    .status-badge.bad {
+      background: #fee2e2;
+      color: var(--red);
+      border-color: var(--red-border);
+    }
+
+    .status-badge.none {
+      background: #e2e8f0;
+      color: #334155;
+      border-color: #cbd5e1;
+    }
+
+    /* Split-Layout: Uhr + Inhalt */
+    .task-split {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .task-split.large-clock {
+      grid-template-columns: 270px 1fr;
+    }
+
+    @media (max-width: 680px) {
+      .task-split,
+      .task-split.large-clock {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+      .task-split > div:last-child {
+        width: 100%;
+      }
+    }
+
+    .clock-wrap {
+      width: 210px;
+      height: 210px;
+      max-width: 100%;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .clock-wrap.lg {
+      width: 256px;
+      height: 256px;
+    }
+
+    .clock-wrap.interactive {
+      cursor: grab;
+    }
+    .clock-wrap.interactive:active {
+      cursor: grabbing;
+    }
+
+    .clock-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Multiple-Choice-Optionen */
+    .mc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .mc-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mc-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 15px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      transition: all 0.15s ease;
+    }
+
+    .mc-option:hover:not(:disabled) {
+      border-color: var(--blue);
+      background: var(--blue-light);
+    }
+
+    .mc-option.selected {
+      border-color: var(--blue);
+      background: var(--blue-light);
+      color: var(--blue);
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.14);
+    }
+
+    .mc-option.opt-correct {
+      border-color: var(--green) !important;
+      background: #dcfce7 !important;
+      color: var(--green) !important;
+    }
+
+    .mc-option.opt-wrong {
+      border-color: var(--red) !important;
+      background: #fee2e2 !important;
+      color: var(--red) !important;
+    }
+
+    .mc-radio {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid #94a3b8;
+      flex-shrink: 0;
+    }
+
+    .mc-option.selected .mc-radio {
+      border-color: var(--blue);
+      background: var(--blue);
+      box-shadow: inset 0 0 0 3px #ffffff;
+    }
+
+    /* Teil 2: Zeiger stellen */
+    .target-phrase {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text);
+      background: var(--surface-alt);
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      margin-bottom: 10px;
+    }
+
+    .clock-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .clock-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-line {
+      width: 18px;
+      height: 4px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    /* Teil 3: Digitaldisplay */
+    .digital-display {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 22px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      border: 2px solid #334155;
+    }
+
+    .task-hint {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    /* Teil 4: Audio */
+    .audio-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .attempts-label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .digital-opts {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .digital-opts {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .digital-opt-btn {
+      justify-content: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    /* Teil 5: Richtig/Falsch */
+    .tf-statement {
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .tf-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      max-width: 380px;
+    }
+
+    .correction-box {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .correction-box.ok {
+      background: #dcfce7;
+      color: #14532d;
+      border: 1px solid var(--green-border);
+    }
+
+    .correction-box.partial {
+      background: #fef3c7;
+      color: #78350f;
+      border: 1px solid var(--amber-border);
+    }
+
+    .correction-box.bad {
+      background: #fee2e2;
+      color: #7f1d1d;
+      border: 1px solid var(--red-border);
+    }
+
+    /* =========================================================
+       ERGEBNISSEITE
+       ========================================================= */
+    .result-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      border: 2px solid var(--blue-border);
+      margin-bottom: 24px;
+    }
+
+    .result-header {
+      display: grid;
+      grid-template-columns: 184px 1fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 640px) {
+      .result-header {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+      }
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 176px;
+      height: 176px;
+    }
+
+    .ring-svg {
+      width: 176px;
+      height: 176px;
+      transform: rotate(-90deg);
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: #e2e8f0;
+      stroke-width: 14;
+    }
+
+    .ring-fg {
+      fill: none;
+      stroke: var(--blue);
+      stroke-width: 14;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.9s ease-out;
+    }
+
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-percent {
+      font-size: 2.3rem;
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--text);
+    }
+
+    .ring-points {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 18px;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    .meta-grid strong {
+      color: var(--text);
+    }
+
+    .breakdown-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 18px 0 22px;
+    }
+
+    .breakdown-row {
+      display: grid;
+      grid-template-columns: 1.7fr 2fr 105px;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    @media (max-width: 580px) {
+      .breakdown-row {
+        grid-template-columns: 1fr 90px;
+      }
+      .bar-track {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .bar-track {
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--blue);
+      border-radius: 999px;
+      transition: width 0.8s ease;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .copy-details {
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      background: var(--surface-alt);
+    }
+
+    .copy-details summary {
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .copy-textarea {
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    /* =========================================================
+       ABGABE-BEREICH & MODAL
+       ========================================================= */
+    .submit-footer {
+      text-align: center;
+      margin-top: 32px;
+      padding: 24px;
+      background: var(--surface);
+      border: 2px dashed var(--blue-border);
+      border-radius: var(--radius);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 24px;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal-box h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .modal-open-list {
+      max-height: 180px;
+      overflow-y: auto;
+      margin: 12px 0 18px;
+      padding: 10px 12px;
+      background: var(--surface-alt);
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+    }
+
+    .modal-open-list button {
+      background: none;
+      border: none;
+      color: var(--blue);
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+      margin: 3px 8px 3px 0;
+      font-size: 0.88rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* =========================================================
+       DRUCKANSICHT (@media print)
+       ========================================================= */
+    @media print {
+      body {
+        background: #fff !important;
+        color: #000 !important;
+      }
+      .sticky-bar,
+      .result-actions,
+      .submit-footer,
+      .clock-controls,
+      .audio-row,
+      .modal-backdrop,
+      .copy-details,
+      .no-print {
+        display: none !important;
+      }
+      .container {
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+      .card,
+      .result-card,
+      .task-card {
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        margin-bottom: 12px !important;
+      }
+      .section-header {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       STICKY FORTSCHRITTSLEISTE (WÄHREND DER PRÜFUNG)
+       ========================================================= -->
+  <div id="stickyBar" class="sticky-bar hidden">
+    <div class="sticky-inner">
+      <div class="sticky-top">
+        <div class="sticky-meta">
+          <span class="meta-pill">Name: <strong id="hdrStudentName"></strong></span>
+          <span class="meta-pill progress">Bearbeitet: <span id="hdrProgress">0 / 26</span></span>
+        </div>
+        <button type="button" id="hdrSubmitBtn" class="btn btn-success btn-sm">Prüfung abgeben</button>
+      </div>
+      <div class="quick-nav">
+        <button type="button" class="nav-pill" data-jump="sec-part1">Teil 1: Analoge Uhr</button>
+        <button type="button" class="nav-pill" data-jump="sec-part2">Teil 2: Zeiger stellen</button>
+        <button type="button" class="nav-pill" data-jump="sec-part3">Teil 3: Digitalzeit</button>
+        <button type="button" class="nav-pill" data-jump="sec-part4">Teil 4: Hörverstehen</button>
+        <button type="button" class="nav-pill" data-jump="sec-part5">Teil 5: Richtig / Falsch</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- =========================================================
+         1. STARTBILDSCHIRM
+         ========================================================= -->
+    <section id="startScreen" class="card">
+      <div class="start-header">
+        <div class="start-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polyline points="12 7 12 12 15.5 14"></polyline>
+          </svg>
+        </div>
+        <h1>Prüfung: Die Uhrzeit auf Deutsch</h1>
+        <p>Überprüfe dein Wissen zur informellen (umgangssprachlichen) Uhrzeit im Deutschen. Lies jede Aufgabe sorgfältig durch, bevor du antwortest.</p>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="studentNameInput">Vor- und Nachname <span class="req-star">*</span></label>
+          <input type="text" id="studentNameInput" class="form-input" placeholder="z. B. Maria Gruber" autocomplete="name" />
+          <div id="nameError" class="inline-error hidden">Bitte gib deinen Vor- und Nachnamen ein, um die Prüfung zu starten.</div>
+        </div>
+        <div class="form-group">
+          <label for="studentClassInput">Klasse (optional)</label>
+          <input type="text" id="studentClassInput" class="form-input" placeholder="z. B. 1A" />
+        </div>
+      </div>
+
+      <div class="overview-table-wrap">
+        <table class="overview-table">
+          <thead>
+            <tr>
+              <th>Prüfungsteil</th>
+              <th class="text-right">Aufgaben</th>
+              <th class="text-right">Punkte</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Teil 1:</strong> Analoge Uhr ablesen (Multiple Choice)</td>
+              <td class="text-right">6</td>
+              <td class="text-right">6</td>
+            </tr>
+            <tr>
+              <td><strong>Teil 2:</strong> Zeiger stellen (Interaktive Uhr)</td>
+              <td class="text-right">4</td>
+              <td class="text-right">8</td>
+            </tr>
+            <tr>
+              <td><strong>Teil 3:</strong> Digitalzeit ablesen (Multiple Choice)</td>
+              <td class="text-right">6</td>
+              <td class="text-right">6</td>
+            </tr>
+            <tr>
+              <td><strong>Teil 4:</strong> Hörverstehen (Audio, Multiple Choice)</td>
+              <td class="text-right">4</td>
+              <td class="text-right">4</td>
+            </tr>
+            <tr>
+              <td><strong>Teil 5:</strong> Richtig oder Falsch</td>
+              <td class="text-right">6</td>
+              <td class="text-right">6</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td>Gesamt</td>
+              <td class="text-right">26</td>
+              <td class="text-right">30</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div style="text-align:center;">
+        <button type="button" id="startExamBtn" class="btn btn-primary btn-lg">Prüfung starten</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. ERGEBNISSEITE (OHNE NOTE / OHNE NEUSTART-BUTTON)
+         ========================================================= -->
+    <section id="resultSection" class="result-card hidden">
+      <div class="result-header">
+        <div class="ring-wrap">
+          <svg class="ring-svg" viewBox="0 0 160 160" aria-hidden="true">
+            <circle class="ring-bg" cx="80" cy="80" r="66"></circle>
+            <circle id="resultRingFg" class="ring-fg" cx="80" cy="80" r="66" stroke-dasharray="414.69" stroke-dashoffset="414.69"></circle>
+          </svg>
+          <div class="ring-center">
+            <span id="resultPercentText" class="ring-percent">0 %</span>
+            <span id="resultPointsText" class="ring-points">0 von 30 Punkten</span>
+          </div>
+        </div>
+
+        <div>
+          <h2 style="font-size:1.5rem; font-weight:800; margin-bottom:4px;">Prüfungsergebnis</h2>
+          <p style="color:var(--text-muted); font-size:0.95rem;">
+            Unten findest du die Aufschlüsselung nach Prüfungsteilen sowie die Korrektur jeder einzelnen Aufgabe.
+          </p>
+          <div class="meta-grid">
+            <div>Name: <strong id="resName">-</strong></div>
+            <div>Klasse: <strong id="resClass">-</strong></div>
+            <div>Datum: <strong id="resDate">-</strong></div>
+            <div>Uhrzeit der Abgabe: <strong id="resTime">-</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="font-size:1rem; font-weight:700;">Ergebnisse nach Prüfungsteilen</h3>
+      <div id="resultBreakdown" class="breakdown-list"></div>
+
+      <div class="result-actions">
+        <button type="button" id="sendTeacherBtn" class="btn btn-primary btn-lg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+          <span id="sendTeacherLabel">Ergebnis an Lehrer senden</span>
+        </button>
+
+        <button type="button" id="printResultBtn" class="btn btn-outline btn-lg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          Drucken / als PDF speichern
+        </button>
+      </div>
+
+      <div id="sendStatusBox" class="notice-box hidden"></div>
+
+      <details id="manualCopyWrap" class="copy-details hidden">
+        <summary>Ergebnisdaten manuell kopieren</summary>
+        <textarea id="manualCopyText" class="copy-textarea" readonly></textarea>
+        <button type="button" id="copyManualBtn" class="btn btn-sm btn-outline">Text kopieren</button>
+        <span id="copyConfirmMsg" style="margin-left:10px; font-size:0.86rem; font-weight:600; color:var(--green);" class="hidden">In die Zwischenablage kopiert.</span>
+      </details>
+    </section>
+
+    <!-- =========================================================
+         3. PRÜFUNGSAUFGABEN (TEIL 1 BIS TEIL 5)
+         ========================================================= -->
+    <main id="examMain" class="hidden">
+      <!-- Teil 1 -->
+      <div id="sec-part1" class="section-header">
+        <h2>Teil 1: Analoge Uhr ablesen</h2>
+        <span class="section-badge">6 Aufgaben | 6 Punkte</span>
+      </div>
+      <div id="part1Container"></div>
+
+      <!-- Teil 2 -->
+      <div id="sec-part2" class="section-header">
+        <h2>Teil 2: Zeiger stellen</h2>
+        <span class="section-badge">4 Aufgaben | 8 Punkte</span>
+      </div>
+      <div id="part2Container"></div>
+
+      <!-- Teil 3 -->
+      <div id="sec-part3" class="section-header">
+        <h2>Teil 3: Digitalzeit ablesen</h2>
+        <span class="section-badge">6 Aufgaben | 6 Punkte</span>
+      </div>
+      <div id="part3Container"></div>
+
+      <!-- Teil 4 -->
+      <div id="sec-part4" class="section-header">
+        <h2>Teil 4: Hörverstehen</h2>
+        <span class="section-badge">4 Aufgaben | 4 Punkte</span>
+      </div>
+      <p class="task-hint">Hinweis: Es wird eine Uhrzeit im 12-Stunden-Bereich genannt. Du kannst jede Aufgabe bis zu 3 Mal anhören.</p>
+      <div id="speechFallbackNotice" class="notice-box hidden">
+        Dein Browser unterstützt keine deutsche Sprachausgabe. Du kannst bei jeder Aufgabe die Schaltfläche „Uhrzeit als Text anzeigen“ verwenden.
+      </div>
+      <div id="part4Container"></div>
+
+      <!-- Teil 5 -->
+      <div id="sec-part5" class="section-header">
+        <h2>Teil 5: Richtig oder Falsch</h2>
+        <span class="section-badge">6 Aufgaben | 6 Punkte</span>
+      </div>
+      <div id="part5Container"></div>
+
+      <!-- Abgabe -->
+      <div id="submitFooter" class="submit-footer">
+        <h3 style="margin-bottom:6px;">Abgabe der Prüfung</h3>
+        <p style="color:var(--text-muted); margin-bottom:16px; font-size:0.95rem;">
+          Nach der Abgabe wird dein Ergebnis automatisch ausgewertet und als Prozentzahl angezeigt.
+        </p>
+        <button type="button" id="submitExamBtn" class="btn btn-success btn-lg">Prüfung abgeben</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       MODAL-DIALOG FÜR OFFENE AUFGABEN
+       ========================================================= -->
+  <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <h3 id="modalTitle">Unbeantwortete Aufgaben</h3>
+      <p id="modalDesc" style="color:var(--text-muted); font-size:0.95rem;"></p>
+      <div id="modalOpenList" class="modal-open-list"></div>
+      <div class="modal-actions">
+        <button type="button" id="modalBackBtn" class="btn">Zurück zur Prüfung</button>
+        <button type="button" id="modalSubmitBtn" class="btn btn-success">Trotzdem abgeben</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+       KONFIGURATION FÜR GOOGLE SHEETS (GOOGLE APPS SCRIPT)
+       =========================================================
+       Trage hier nach dem Bereitstellen deines Google Apps Scripts
+       die Web-App-URL ein (beginnt mit https://script.google.com/...).
+    */
+    const APPS_SCRIPT_URL = "HIER_DEINE_APPS_SCRIPT_WEB_APP_URL_EINFUEGEN";
+
+    /* =========================================================
+       1. HILFSFUNKTIONEN FÜR DIE INFORMELLE UHRZEIT
+       ========================================================= */
+    const HOUR_WORDS = {
+      1: "eins", 2: "zwei", 3: "drei", 4: "vier", 5: "fünf", 6: "sechs",
+      7: "sieben", 8: "acht", 9: "neun", 10: "zehn", 11: "elf", 12: "zwölf"
+    };
+
+    /**
+     * Normalisiert eine Uhrzeit auf das 12-Stunden-Format (h: 1..12, m: 0,5,10..55).
+     */
+    function normalize12(h, m) {
+      let total = ((h % 12) * 60 + m) % 720;
+      if (total < 0) total += 720;
+      let nh = Math.floor(total / 60);
+      if (nh === 0) nh = 12;
+      let nm = Math.round((total % 60) / 5) * 5;
+      if (nm === 60) {
+        nm = 0;
+        nh = (nh % 12) + 1;
+      }
+      return { h: nh, m: nm };
+    }
+
+    /**
+     * Gibt die korrekte informelle Uhrzeit als Satz zurück.
+     * Bei 20 und 40 Minuten kann optional die halb-Variante gewählt werden.
+     */
+    function formatInformal(h, m, useAlt = false) {
+      const { h: hr, m: min } = normalize12(h, m);
+      const nextH = (hr % 12) + 1;
+      const H = HOUR_WORDS[hr];
+      const NH = HOUR_WORDS[nextH];
+
+      switch (min) {
+        case 0: return `Es ist ${H}`;
+        case 5: return `Es ist fünf nach ${H}`;
+        case 10: return `Es ist zehn nach ${H}`;
+        case 15: return `Es ist Viertel nach ${H}`;
+        case 20: return useAlt ? `Es ist zehn vor halb ${NH}` : `Es ist zwanzig nach ${H}`;
+        case 25: return `Es ist fünf vor halb ${NH}`;
+        case 30: return `Es ist halb ${NH}`;
+        case 35: return `Es ist fünf nach halb ${NH}`;
+        case 40: return useAlt ? `Es ist zehn nach halb ${NH}` : `Es ist zwanzig vor ${NH}`;
+        case 45: return `Es ist Viertel vor ${NH}`;
+        case 50: return `Es ist zehn vor ${NH}`;
+        case 55: return `Es ist fünf vor ${NH}`;
+        default: return `Es ist ${H}`;
+      }
+    }
+
+    function formatDigital24(h24, m) {
+      return `${String(h24).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+    }
+
+    function formatDigital12(h, m) {
+      const { h: hr, m: min } = normalize12(h, m);
+      return `${hr}:${String(min).padStart(2, "0")}`;
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function pickRandom(arr, n) {
+      return shuffle(arr).slice(0, n);
+    }
+
+    /* =========================================================
+       2. INLINE-SVG-SYMBOLE (SCHLICHT, OHNE EMOJIS)
+       ========================================================= */
+    const ICON_SPEAKER = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>`;
+
+    /* =========================================================
+       3. NEUTRALE SVG-ANALOGUHR
+       ========================================================= */
+    function polarToXY(cx, cy, r, deg) {
+      const rad = ((deg - 90) * Math.PI) / 180;
+      return {
+        x: cx + r * Math.cos(rad),
+        y: cy + r * Math.sin(rad)
+      };
+    }
+
+    /**
+     * Zeichnet eine neutrale SVG-Analoguhr ohne Farbhilfen.
+     * Optional zeigt solutionTime nach Abgabe die richtigen Zeiger in Grün.
+     */
+    function renderClockSVG(container, h, m, solutionTime = null) {
+      const { h: hr, m: min } = normalize12(h, m);
+      const cx = 150, cy = 150, r = 136;
+      const minAngle = min * 6;
+      const hourAngle = (hr % 12) * 30 + min * 0.5;
+
+      let svg = `<svg class="clock-svg" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Analoguhr">`;
+      svg += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#ffffff" stroke="#334155" stroke-width="5"/>`;
+
+      // Minuten- und 5-Minuten-Striche
+      for (let i = 0; i < 60; i++) {
+        const isFive = i % 5 === 0;
+        const p1 = polarToXY(cx, cy, r - 4, i * 6);
+        const p2 = polarToXY(cx, cy, isFive ? r - 17 : r - 10, i * 6);
+        svg += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="#1e293b" stroke-width="${isFive ? 3 : 1.2}" stroke-linecap="round"/>`;
+      }
+
+      // Ziffern 1–12
+      for (let n = 1; n <= 12; n++) {
+        const pos = polarToXY(cx, cy, r - 33, n * 30);
+        svg += `<text x="${pos.x}" y="${pos.y + 7}" text-anchor="middle" fill="#0f172a" font-size="21" font-weight="700">${n}</text>`;
+      }
+
+      // Optionale grüne Lösungszeiger (nur in der Korrekturansicht von Teil 2)
+      if (solutionTime) {
+        const sol = normalize12(solutionTime.h, solutionTime.m);
+        const solMinA = sol.m * 6;
+        const solHourA = (sol.h % 12) * 30 + sol.m * 0.5;
+        svg += `
+          <g transform="rotate(${solHourA} ${cx} ${cy})" opacity="0.88">
+            <line x1="${cx}" y1="${cy + 10}" x2="${cx}" y2="${cy - 68}" stroke="#15803d" stroke-width="8" stroke-linecap="round" stroke-dasharray="6 4"/>
+          </g>
+          <g transform="rotate(${solMinA} ${cx} ${cy})" opacity="0.88">
+            <line x1="${cx}" y1="${cy + 12}" x2="${cx}" y2="${cy - 108}" stroke="#15803d" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="6 4"/>
+          </g>
+        `;
+      }
+
+      // Stundenzeiger (kurz und kräftig, neutral dunkel)
+      svg += `
+        <g transform="rotate(${hourAngle} ${cx} ${cy})">
+          <line x1="${cx}" y1="${cy + 12}" x2="${cx}" y2="${cy - 68}" stroke="#0f172a" stroke-width="9" stroke-linecap="round"/>
+        </g>
+      `;
+
+      // Minutenzeiger (lang und schmaler, neutral dunkel)
+      svg += `
+        <g transform="rotate(${minAngle} ${cx} ${cy})">
+          <line x1="${cx}" y1="${cy + 16}" x2="${cx}" y2="${cy - 108}" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+        </g>
+      `;
+
+      svg += `<circle cx="${cx}" cy="${cy}" r="7" fill="#0f172a" stroke="#ffffff" stroke-width="2"/>`;
+      svg += `</svg>`;
+      container.innerHTML = svg;
+    }
+
+    /**
+     * Ziehen der Zeiger per Pointer Events (Maus & Touch).
+     * Minuten rasten sauber auf 5-Minuten-Schritte ein.
+     */
+    function attachClockPointer(container, getTime, setTime, isLocked) {
+      let dragging = false;
+
+      function applyFromEvent(e) {
+        if (isLocked()) return;
+        const rect = container.getBoundingClientRect();
+        const dx = e.clientX - (rect.left + rect.width / 2);
+        const dy = e.clientY - (rect.top + rect.height / 2);
+        let angle = (Math.atan2(dy, dx) * 180) / Math.PI + 90;
+        if (angle < 0) angle += 360;
+
+        let newM = Math.round(angle / 30) * 5;
+        if (newM === 60) newM = 0;
+
+        const cur = getTime();
+        let newH = cur.h;
+        // Automatischer Stundenwechsel beim Überqueren der 12
+        if (cur.m >= 45 && newM <= 15) newH = (cur.h % 12) + 1;
+        else if (cur.m <= 15 && newM >= 45) newH = cur.h === 1 ? 12 : cur.h - 1;
+
+        if (newH !== cur.h || newM !== cur.m) {
+          setTime(newH, newM);
+        }
+      }
+
+      container.addEventListener("pointerdown", (e) => {
+        if (isLocked()) return;
+        dragging = true;
+        container.setPointerCapture(e.pointerId);
+        applyFromEvent(e);
+      });
+
+      container.addEventListener("pointermove", (e) => {
+        if (!dragging || isLocked()) return;
+        applyFromEvent(e);
+      });
+
+      container.addEventListener("pointerup", () => { dragging = false; });
+      container.addEventListener("pointercancel", () => { dragging = false; });
+    }
+
+    /* =========================================================
+       4. SPRACHAUSGABE (de-AT / de-DE / de-*)
+       ========================================================= */
+    const speechSupported = "speechSynthesis" in window;
+
+    function speakGerman(text, rate = 1.0) {
+      if (!speechSupported) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.rate = rate;
+        const voices = window.speechSynthesis.getVoices();
+        const vAT = voices.find((v) => v.lang && v.lang.toLowerCase() === "de-at");
+        const vDE = voices.find((v) => v.lang && v.lang.toLowerCase() === "de-de");
+        const vAny = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("de"));
+        const chosen = vAT || vDE || vAny;
+        if (chosen) {
+          utter.voice = chosen;
+          utter.lang = chosen.lang;
+        } else {
+          utter.lang = "de-AT";
+        }
+        window.speechSynthesis.speak(utter);
+      } catch (err) {
+        console.warn("Sprachausgabe nicht verfügbar:", err);
+      }
+    }
+
+    /* =========================================================
+       5. AUFGABENPOOLS (EXAKT GEPRÜFT)
+       ========================================================= */
+    const POOL_PART1 = [
+      { h: 1, m: 0 },   // Es ist eins
+      { h: 3, m: 5 },   // Es ist fünf nach drei
+      { h: 6, m: 10 },  // Es ist zehn nach sechs
+      { h: 8, m: 15 },  // Es ist Viertel nach acht
+      { h: 10, m: 20 }, // Es ist zwanzig nach zehn
+      { h: 2, m: 25 },  // Es ist fünf vor halb drei
+      { h: 5, m: 30 },  // Es ist halb sechs
+      { h: 12, m: 35 }, // Es ist fünf nach halb eins
+      { h: 4, m: 40 },  // Es ist zwanzig vor fünf
+      { h: 7, m: 45 },  // Es ist Viertel vor acht
+      { h: 9, m: 50 },  // Es ist zehn vor zehn
+      { h: 11, m: 55 }  // Es ist fünf vor zwölf
+    ];
+
+    const POOL_PART2 = [
+      { h: 3, m: 45 },  // Es ist Viertel vor vier
+      { h: 7, m: 35 },  // Es ist fünf nach halb acht
+      { h: 10, m: 50 }, // Es ist zehn vor elf
+      { h: 1, m: 25 },  // Es ist fünf vor halb zwei
+      { h: 12, m: 30 }, // Es ist halb eins
+      { h: 5, m: 15 },  // Es ist Viertel nach fünf
+      { h: 8, m: 55 },  // Es ist fünf vor neun
+      { h: 2, m: 40 }   // Es ist zwanzig vor drei
+    ];
+
+    const POOL_PART3 = [
+      { h24: 14, m: 35 }, // 14:35 -> Es ist fünf nach halb drei
+      { h24: 9, m: 45 },  // 09:45 -> Es ist Viertel vor zehn
+      { h24: 18, m: 20 }, // 18:20 -> Es ist zwanzig nach sechs
+      { h24: 1, m: 0 },   // 01:00 -> Es ist eins
+      { h24: 11, m: 55 }, // 11:55 -> Es ist fünf vor zwölf
+      { h24: 16, m: 15 }, // 16:15 -> Es ist Viertel nach vier
+      { h24: 7, m: 30 },  // 07:30 -> Es ist halb acht
+      { h24: 22, m: 25 }, // 22:25 -> Es ist fünf vor halb elf
+      { h24: 3, m: 50 },  // 03:50 -> Es ist zehn vor vier
+      { h24: 19, m: 5 },  // 19:05 -> Es ist fünf nach sieben
+      { h24: 12, m: 10 }, // 12:10 -> Es ist zehn nach zwölf
+      { h24: 15, m: 40 }  // 15:40 -> Es ist zwanzig vor vier
+    ];
+
+    const POOL_PART4 = [
+      { h: 8, m: 45 },  // Es ist Viertel vor neun
+      { h: 2, m: 30 },  // Es ist halb drei
+      { h: 7, m: 25 },  // Es ist fünf vor halb acht
+      { h: 4, m: 15 },  // Es ist Viertel nach vier
+      { h: 11, m: 35 }, // Es ist fünf nach halb zwölf
+      { h: 9, m: 50 },  // Es ist zehn vor zehn
+      { h: 1, m: 0 },   // Es ist eins
+      { h: 6, m: 40 },  // Es ist zwanzig vor sieben
+      { h: 10, m: 20 }, // Es ist zwanzig nach zehn
+      { h: 5, m: 5 }    // Es ist fünf nach fünf
+    ];
+
+    const POOL_PART5 = [
+      {
+        mode: "analog", h: 10, m: 30,
+        statement: "Es ist halb zehn.",
+        correct: false,
+        explanation: "Bei 10:30 Uhr sagt man „Es ist halb elf“ (eine halbe Stunde vor elf)."
+      },
+      {
+        mode: "digital", h24: 13, m: 0,
+        statement: "Es ist eins.",
+        correct: true,
+        explanation: "Informell sagt man bei 13:00 Uhr „Es ist eins“."
+      },
+      {
+        mode: "digital", h24: 14, m: 20,
+        statement: "Es ist zehn vor halb drei.",
+        correct: true,
+        explanation: "14:20 Uhr kann als „zwanzig nach zwei“ oder „zehn vor halb drei“ gesagt werden."
+      },
+      {
+        mode: "analog", h: 7, m: 45,
+        statement: "Es ist Viertel nach acht.",
+        correct: false,
+        explanation: "7:45 Uhr ist „Es ist Viertel vor acht“."
+      },
+      {
+        mode: "digital", h24: 17, m: 35,
+        statement: "Es ist fünf nach halb sechs.",
+        correct: true,
+        explanation: "17:35 Uhr sind fünf Minuten nach halb sechs."
+      },
+      {
+        mode: "analog", h: 9, m: 50,
+        statement: "Es ist zehn nach neun.",
+        correct: false,
+        explanation: "9:50 Uhr sind zehn Minuten vor zehn („Es ist zehn vor zehn“)."
+      },
+      {
+        mode: "digital", h24: 15, m: 40,
+        statement: "Es ist zehn nach halb vier.",
+        correct: true,
+        explanation: "15:40 Uhr kann als „zwanzig vor vier“ oder „zehn nach halb vier“ gesagt werden."
+      },
+      {
+        mode: "analog", h: 4, m: 25,
+        statement: "Es ist fünf vor halb vier.",
+        correct: false,
+        explanation: "4:25 Uhr ist „Es ist fünf vor halb fünf“."
+      },
+      {
+        mode: "analog", h: 12, m: 30,
+        statement: "Es ist halb eins.",
+        correct: true,
+        explanation: "Nach zwölf folgt die Eins – daher heißt 12:30 Uhr „Es ist halb eins“."
+      },
+      {
+        mode: "digital", h24: 20, m: 15,
+        statement: "Es ist Viertel nach acht.",
+        correct: true,
+        explanation: "20:15 Uhr entspricht 8:15 Uhr, also „Es ist Viertel nach acht“."
+      },
+      {
+        mode: "digital", h24: 14, m: 0,
+        statement: "Es ist vier.",
+        correct: false,
+        explanation: "14:00 Uhr entspricht 2:00 Uhr nachmittags („Es ist zwei“)."
+      },
+      {
+        mode: "analog", h: 11, m: 55,
+        statement: "Es ist fünf vor zwölf.",
+        correct: true,
+        explanation: "11:55 Uhr sind fünf Minuten vor zwölf."
+      }
+    ];
+
+    /**
+     * Erzeugt 3 eindeutige, typische Ablenker als informelle Uhrzeit-Sätze.
+     * Stellt sicher, dass niemals eine zweite korrekte Variante derselben Zeit erscheint.
+     */
+    function buildPhraseOptions(targetH, targetM, useAlt = false) {
+      const correctPhrase = formatInformal(targetH, targetM, useAlt);
+      const forbiddenSet = new Set([
+        formatInformal(targetH, targetM, false),
+        formatInformal(targetH, targetM, true)
+      ]);
+      const chosen = new Set([correctPhrase]);
+      const candidates = [];
+
+      const tryAdd = (hh, mm, alt = false) => {
+        const p = formatInformal(hh, mm, alt);
+        if (!forbiddenSet.has(p) && !chosen.has(p)) {
+          chosen.add(p);
+          candidates.push(p);
+        }
+      };
+
+      // Typische Fehler: Stunde +/- 1, Stunde +2 (für 24h-Verwechslung), vor/nach gespiegelt
+      tryAdd(targetH + 1, targetM, false);
+      tryAdd(targetH - 1, targetM, false);
+      if (targetM !== 0 && targetM !== 30) {
+        tryAdd(targetH, 60 - targetM, false);
+        tryAdd(targetH + 1, 60 - targetM, false);
+      } else {
+        tryAdd(targetH, (targetM + 15) % 60, false);
+      }
+      tryAdd(targetH + 2, targetM, false);
+
+      const distractors = shuffle(candidates).slice(0, 3);
+      return {
+        correctPhrase,
+        options: shuffle([correctPhrase, ...distractors])
+      };
+    }
+
+    /**
+     * Erzeugt 4 digitale 12h-Optionen (z. B. 8:45, 9:45, 8:15, 9:15) für Teil 4.
+     */
+    function buildAudioDigitalOptions(targetH, targetM) {
+      const correctStr = formatDigital12(targetH, targetM);
+      const seen = new Set([correctStr]);
+      const list = [];
+
+      const tryAdd = (hh, mm) => {
+        const s = formatDigital12(hh, mm);
+        if (!seen.has(s)) {
+          seen.add(s);
+          list.push(s);
+        }
+      };
+
+      tryAdd(targetH + 1, targetM);
+      tryAdd(targetH - 1, targetM);
+      if (targetM !== 0 && targetM !== 30) {
+        tryAdd(targetH, 60 - targetM);
+        tryAdd(targetH + 1, 60 - targetM);
+      } else {
+        tryAdd(targetH, (targetM + 15) % 60);
+      }
+
+      return {
+        correctStr,
+        options: shuffle([correctStr, ...shuffle(list).slice(0, 3)])
+      };
+    }
+
+    /* =========================================================
+       6. PRÜFUNGSZUSTAND
+       ========================================================= */
+    const state = {
+      studentName: "",
+      studentClass: "",
+      submitted: false,
+      sendInProgress: false,
+      sentSuccess: false,
+      lastPayload: null,
+
+      part1: [],
+      part2: [],
+      part3: [],
+      part4: [],
+      part5: []
+    };
+
+    function generateExam() {
+      state.part1 = pickRandom(POOL_PART1, 6).map((t) => {
+        const built = buildPhraseOptions(t.h, t.m, false);
+        return { target: t, correctPhrase: built.correctPhrase, options: built.options, selected: null };
+      });
+
+      state.part2 = pickRandom(POOL_PART2, 4).map((t) => ({
+        target: t,
+        prompt: formatInformal(t.h, t.m, false),
+        userH: 12,
+        userM: 0,
+        touched: false
+      }));
+
+      state.part3 = pickRandom(POOL_PART3, 6).map((item) => {
+        const built = buildPhraseOptions(item.h24, item.m, false);
+        return {
+          h24: item.h24,
+          m: item.m,
+          display: formatDigital24(item.h24, item.m),
+          correctPhrase: built.correctPhrase,
+          options: built.options,
+          selected: null
+        };
+      });
+
+      state.part4 = pickRandom(POOL_PART4, 4).map((t) => {
+        const built = buildAudioDigitalOptions(t.h, t.m);
+        return {
+          target: t,
+          phrase: formatInformal(t.h, t.m, false),
+          correctStr: built.correctStr,
+          options: built.options,
+          playsLeft: 3,
+          selected: null
+        };
+      });
+
+      // Ausgewogener Mix: 3 wahre und 3 falsche Aussagen
+      const trueItems = shuffle(POOL_PART5.filter((x) => x.correct)).slice(0, 3);
+      const falseItems = shuffle(POOL_PART5.filter((x) => !x.correct)).slice(0, 3);
+      state.part5 = shuffle([...trueItems, ...falseItems]).map((item) => ({
+        ...item,
+        selected: null
+      }));
+    }
+
+    function getOpenTasks() {
+      const open = [];
+      state.part1.forEach((t, i) => { if (t.selected === null) open.push({ id: `p1-card-${i}`, label: `1.${i + 1}` }); });
+      state.part2.forEach((t, i) => { if (!t.touched) open.push({ id: `p2-card-${i}`, label: `2.${i + 1}` }); });
+      state.part3.forEach((t, i) => { if (t.selected === null) open.push({ id: `p3-card-${i}`, label: `3.${i + 1}` }); });
+      state.part4.forEach((t, i) => { if (t.selected === null) open.push({ id: `p4-card-${i}`, label: `4.${i + 1}` }); });
+      state.part5.forEach((t, i) => { if (t.selected === null) open.push({ id: `p5-card-${i}`, label: `5.${i + 1}` }); });
+      return open;
+    }
+
+    function updateProgress() {
+      const answered = 26 - getOpenTasks().length;
+      document.getElementById("hdrProgress").textContent = `${answered} / 26`;
+    }
+
+    /* =========================================================
+       7. RENDERN ALLER 5 PRÜFUNGSTEILE
+       ========================================================= */
+    function renderPart1() {
+      const wrap = document.getElementById("part1Container");
+      wrap.innerHTML = "";
+      state.part1.forEach((task, i) => {
+        const card = document.createElement("div");
+        card.className = "task-card";
+        card.id = `p1-card-${i}`;
+        card.innerHTML = `
+          <div class="task-top">
+            <span class="task-title">Aufgabe 1.${i + 1} – Wie viel Uhr ist es?</span>
+            <span class="status-badge" id="p1-badge-${i}">1 Punkt</span>
+          </div>
+          <div class="task-split">
+            <div class="clock-wrap" id="p1-clock-${i}"></div>
+            <div class="mc-grid" id="p1-opts-${i}"></div>
+          </div>
+          <div class="correction-box hidden" id="p1-note-${i}"></div>
+        `;
+        wrap.appendChild(card);
+
+        renderClockSVG(card.querySelector(`#p1-clock-${i}`), task.target.h, task.target.m);
+        const optsEl = card.querySelector(`#p1-opts-${i}`);
+        task.options.forEach((opt) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "mc-option";
+          btn.innerHTML = `<span class="mc-radio"></span><span>${opt}</span>`;
+          btn.addEventListener("click", () => {
+            if (state.submitted) return;
+            task.selected = opt;
+            optsEl.querySelectorAll(".mc-option").forEach((b) => {
+              b.classList.toggle("selected", b.textContent === opt);
+            });
+            updateProgress();
+          });
+          optsEl.appendChild(btn);
+        });
+      });
+    }
+
+    function renderPart2() {
+      const wrap = document.getElementById("part2Container");
+      wrap.innerHTML = "";
+      state.part2.forEach((task, i) => {
+        const card = document.createElement("div");
+        card.className = "task-card";
+        card.id = `p2-card-${i}`;
+        card.innerHTML = `
+          <div class="task-top">
+            <span class="task-title">Aufgabe 2.${i + 1} – Stelle die Zeiger richtig ein</span>
+            <span class="status-badge" id="p2-badge-${i}">2 Punkte</span>
+          </div>
+          <div class="task-split large-clock">
+            <div class="clock-wrap lg interactive" id="p2-clock-${i}"></div>
+            <div>
+              <div class="target-phrase">${task.prompt}</div>
+              <p class="task-hint">Ziehe die Zeiger oder nutze die Tasten.</p>
+              <div class="clock-controls">
+                <button type="button" class="btn btn-sm" data-act="h-1">-1 Std.</button>
+                <button type="button" class="btn btn-sm" data-act="h+1">+1 Std.</button>
+                <button type="button" class="btn btn-sm" data-act="m-5">-5 Min.</button>
+                <button type="button" class="btn btn-sm" data-act="m+5">+5 Min.</button>
+              </div>
+              <div id="p2-legend-${i}" class="clock-legend hidden">
+                <span class="legend-item"><span class="legend-line" style="background:#0f172a;"></span> Deine Einstellung</span>
+                <span class="legend-item"><span class="legend-line" style="background:#15803d;"></span> Richtige Lösung</span>
+              </div>
+            </div>
+          </div>
+          <div class="correction-box hidden" id="p2-note-${i}"></div>
+        `;
+        wrap.appendChild(card);
+
+        const clockEl = card.querySelector(`#p2-clock-${i}`);
+        const draw = () => renderClockSVG(clockEl, task.userH, task.userM);
+        draw();
+
+        const setTime = (nh, nm) => {
+          const norm = normalize12(nh, nm);
+          task.userH = norm.h;
+          task.userM = norm.m;
+          task.touched = true;
+          draw();
+          updateProgress();
+        };
+
+        attachClockPointer(clockEl, () => ({ h: task.userH, m: task.userM }), setTime, () => state.submitted);
+
+        card.querySelectorAll(".clock-controls button").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (state.submitted) return;
+            const act = btn.dataset.act;
+            if (act === "h-1") setTime(task.userH - 1, task.userM);
+            if (act === "h+1") setTime(task.userH + 1, task.userM);
+            if (act === "m-5") setTime(task.userH, task.userM - 5);
+            if (act === "m+5") setTime(task.userH, task.userM + 5);
+          });
+        });
+      });
+    }
+
+    function renderPart3() {
+      const wrap = document.getElementById("part3Container");
+      wrap.innerHTML = "";
+      state.part3.forEach((task, i) => {
+        const card = document.createElement("div");
+        card.className = "task-card";
+        card.id = `p3-card-${i}`;
+        card.innerHTML = `
+          <div class="task-top">
+            <span class="task-title">Aufgabe 3.${i + 1} – Digitalzeit ablesen</span>
+            <span class="status-badge" id="p3-badge-${i}">1 Punkt</span>
+          </div>
+          <div class="digital-display">${task.display}</div>
+          <p class="task-hint">Wähle die passende umgangssprachliche Uhrzeit aus.</p>
+          <div class="mc-grid" id="p3-opts-${i}"></div>
+          <div class="correction-box hidden" id="p3-note-${i}"></div>
+        `;
+        wrap.appendChild(card);
+
+        const optsEl = card.querySelector(`#p3-opts-${i}`);
+        task.options.forEach((opt) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "mc-option";
+          btn.innerHTML = `<span class="mc-radio"></span><span>${opt}</span>`;
+          btn.addEventListener("click", () => {
+            if (state.submitted) return;
+            task.selected = opt;
+            optsEl.querySelectorAll(".mc-option").forEach((b) => {
+              b.classList.toggle("selected", b.textContent === opt);
+            });
+            updateProgress();
+          });
+          optsEl.appendChild(btn);
+        });
+      });
+    }
+
+    function renderPart4() {
+      const wrap = document.getElementById("part4Container");
+      wrap.innerHTML = "";
+      document.getElementById("speechFallbackNotice").classList.toggle("hidden", speechSupported);
+
+      state.part4.forEach((task, i) => {
+        const card = document.createElement("div");
+        card.className = "task-card";
+        card.id = `p4-card-${i}`;
+        card.innerHTML = `
+          <div class="task-top">
+            <span class="task-title">Aufgabe 4.${i + 1} – Hörverstehen</span>
+            <span class="status-badge" id="p4-badge-${i}">1 Punkt</span>
+          </div>
+          <div class="audio-row">
+            <button type="button" class="btn btn-primary btn-sm" id="p4-play-${i}">${ICON_SPEAKER} Anhören</button>
+            <button type="button" class="btn btn-outline btn-sm" id="p4-slow-${i}">Langsam anhören</button>
+            <span class="attempts-label" id="p4-left-${i}">noch 3 von 3 Mal</span>
+            ${speechSupported ? "" : `<button type="button" class="btn btn-sm" id="p4-fallback-${i}">Uhrzeit als Text anzeigen (nur falls kein Ton verfügbar)</button>`}
+          </div>
+          <div id="p4-fbtext-${i}" class="notice-box hidden" style="margin-bottom:12px;"></div>
+          <div class="digital-opts" id="p4-opts-${i}"></div>
+          <div class="correction-box hidden" id="p4-note-${i}"></div>
+        `;
+        wrap.appendChild(card);
+
+        const playBtn = card.querySelector(`#p4-play-${i}`);
+        const slowBtn = card.querySelector(`#p4-slow-${i}`);
+        const leftEl = card.querySelector(`#p4-left-${i}`);
+
+        const doPlay = (rate) => {
+          if (task.playsLeft <= 0 || state.submitted) return;
+          task.playsLeft -= 1;
+          leftEl.textContent = `noch ${task.playsLeft} von 3 Mal`;
+          speakGerman(task.phrase, rate);
+          if (task.playsLeft <= 0) {
+            playBtn.disabled = true;
+            slowBtn.disabled = true;
+          }
+        };
+
+        playBtn.addEventListener("click", () => doPlay(1.0));
+        slowBtn.addEventListener("click", () => doPlay(0.78));
+
+        const fbBtn = card.querySelector(`#p4-fallback-${i}`);
+        if (fbBtn) {
+          fbBtn.addEventListener("click", () => {
+            const box = card.querySelector(`#p4-fbtext-${i}`);
+            box.textContent = `Textanzeige: „${task.phrase}“`;
+            box.classList.remove("hidden");
+          });
+        }
+
+        const optsEl = card.querySelector(`#p4-opts-${i}`);
+        task.options.forEach((optStr) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "mc-option digital-opt-btn";
+          btn.textContent = optStr;
+          btn.addEventListener("click", () => {
+            if (state.submitted) return;
+            task.selected = optStr;
+            optsEl.querySelectorAll(".mc-option").forEach((b) => {
+              b.classList.toggle("selected", b.textContent === optStr);
+            });
+            updateProgress();
+          });
+          optsEl.appendChild(btn);
+        });
+      });
+    }
+
+    function renderPart5() {
+      const wrap = document.getElementById("part5Container");
+      wrap.innerHTML = "";
+      state.part5.forEach((task, i) => {
+        const card = document.createElement("div");
+        card.className = "task-card";
+        card.id = `p5-card-${i}`;
+        const visualHTML = task.mode === "analog"
+          ? `<div class="clock-wrap" id="p5-clock-${i}"></div>`
+          : `<div style="text-align:center;"><div class="digital-display">${formatDigital24(task.h24, task.m)}</div></div>`;
+
+        card.innerHTML = `
+          <div class="task-top">
+            <span class="task-title">Aufgabe 5.${i + 1} – Richtig oder Falsch?</span>
+            <span class="status-badge" id="p5-badge-${i}">1 Punkt</span>
+          </div>
+          <div class="task-split">
+            ${visualHTML}
+            <div>
+              <div class="tf-statement">Aussage: „${task.statement}“</div>
+              <div class="tf-grid" id="p5-opts-${i}">
+                <button type="button" class="mc-option" data-val="true"><span class="mc-radio"></span><span>Richtig</span></button>
+                <button type="button" class="mc-option" data-val="false"><span class="mc-radio"></span><span>Falsch</span></button>
+              </div>
+            </div>
+          </div>
+          <div class="correction-box hidden" id="p5-note-${i}"></div>
+        `;
+        wrap.appendChild(card);
+
+        if (task.mode === "analog") {
+          renderClockSVG(card.querySelector(`#p5-clock-${i}`), task.h, task.m);
+        }
+
+        const optsEl = card.querySelector(`#p5-opts-${i}`);
+        optsEl.querySelectorAll(".mc-option").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (state.submitted) return;
+            const val = btn.dataset.val === "true";
+            task.selected = val;
+            optsEl.querySelectorAll(".mc-option").forEach((b) => {
+              b.classList.toggle("selected", (b.dataset.val === "true") === val);
+            });
+            updateProgress();
+          });
+        });
+      });
+    }
+
+    /* =========================================================
+       8. AUSWERTUNG (OHNE NOTE / OHNE BEWERTUNGSMASSSTAB)
+       ========================================================= */
+    function gradeExam() {
+      state.submitted = true;
+      const now = new Date();
+      const dateStr = now.toLocaleDateString("de-AT");
+      const timeStr = now.toLocaleTimeString("de-AT", { hour: "2-digit", minute: "2-digit" });
+      const timestamp = `${dateStr}, ${timeStr}`;
+
+      const parts = [
+        { key: "teil1", name: "Teil 1: Analoge Uhr ablesen", earned: 0, max: 6 },
+        { key: "teil2", name: "Teil 2: Zeiger stellen", earned: 0, max: 8 },
+        { key: "teil3", name: "Teil 3: Digitalzeit ablesen", earned: 0, max: 6 },
+        { key: "teil4", name: "Teil 4: Hörverstehen", earned: 0, max: 4 },
+        { key: "teil5", name: "Teil 5: Richtig oder Falsch", earned: 0, max: 6 }
+      ];
+
+      // Teil 1
+      state.part1.forEach((task, i) => {
+        const card = document.getElementById(`p1-card-${i}`);
+        const badge = document.getElementById(`p1-badge-${i}`);
+        const note = document.getElementById(`p1-note-${i}`);
+        const btns = card.querySelectorAll(".mc-option");
+        btns.forEach((b) => {
+          b.disabled = true;
+          if (b.textContent === task.correctPhrase) b.classList.add("opt-correct");
+          else if (b.textContent === task.selected) b.classList.add("opt-wrong");
+        });
+
+        if (task.selected === null) {
+          card.classList.add("state-unanswered");
+          badge.className = "status-badge none";
+          badge.textContent = "Nicht beantwortet (0 / 1)";
+          note.className = "correction-box bad";
+          note.textContent = `Richtige Lösung: ${task.correctPhrase}`;
+        } else if (task.selected === task.correctPhrase) {
+          parts[0].earned += 1;
+          card.classList.add("state-correct");
+          badge.className = "status-badge ok";
+          badge.textContent = "Richtig (1 / 1)";
+          note.className = "correction-box ok";
+          note.textContent = `Richtige Antwort: ${task.correctPhrase}`;
+        } else {
+          card.classList.add("state-wrong");
+          badge.className = "status-badge bad";
+          badge.textContent = "Falsch (0 / 1)";
+          note.className = "correction-box bad";
+          note.textContent = `Deine Antwort: ${task.selected} | Richtige Lösung: ${task.correctPhrase}`;
+        }
+      });
+
+      // Teil 2 (exakt: 2 Punkte, Teilpunkt: 1 Punkt)
+      state.part2.forEach((task, i) => {
+        const card = document.getElementById(`p2-card-${i}`);
+        const badge = document.getElementById(`p2-badge-${i}`);
+        const note = document.getElementById(`p2-note-${i}`);
+        const clockEl = document.getElementById(`p2-clock-${i}`);
+        clockEl.classList.remove("interactive");
+        card.querySelectorAll(".clock-controls button").forEach((b) => (b.disabled = true));
+        document.getElementById(`p2-legend-${i}`).classList.remove("hidden");
+
+        const u = normalize12(task.userH, task.userM);
+        const t = normalize12(task.target.h, task.target.m);
+        const hDiff = Math.min(Math.abs(u.h - t.h), 12 - Math.abs(u.h - t.h));
+        const mDiff = Math.min(Math.abs(u.m - t.m), 60 - Math.abs(u.m - t.m));
+
+        let pts = 0;
+        if (hDiff === 0 && mDiff === 0) pts = 2;
+        else if ((mDiff === 0 && hDiff === 1) || (hDiff === 0 && mDiff === 5)) pts = 1;
+
+        parts[1].earned += pts;
+        renderClockSVG(clockEl, u.h, u.m, pts < 2 ? t : null);
+
+        if (!task.touched && pts === 0) {
+          card.classList.add("state-unanswered");
+          badge.className = "status-badge none";
+          badge.textContent = "Nicht beantwortet (0 / 2)";
+          note.className = "correction-box bad";
+          note.textContent = `Richtige Einstellung: ${formatDigital12(t.h, t.m)} (${task.prompt})`;
+        } else if (pts === 2) {
+          card.classList.add("state-correct");
+          badge.className = "status-badge ok";
+          badge.textContent = "Richtig (2 / 2)";
+          note.className = "correction-box ok";
+          note.textContent = `Exakt eingestellt: ${formatDigital12(t.h, t.m)}.`;
+        } else if (pts === 1) {
+          card.classList.add("state-partial");
+          badge.className = "status-badge partial";
+          badge.textContent = "Teilpunkt (1 / 2)";
+          note.className = "correction-box partial";
+          note.textContent = `Deine Einstellung: ${formatDigital12(u.h, u.m)} | Richtige Lösung: ${formatDigital12(t.h, t.m)}.`;
+        } else {
+          card.classList.add("state-wrong");
+          badge.className = "status-badge bad";
+          badge.textContent = "Falsch (0 / 2)";
+          note.className = "correction-box bad";
+          note.textContent = `Deine Einstellung: ${formatDigital12(u.h, u.m)} | Richtige Lösung: ${formatDigital12(t.h, t.m)}.`;
+        }
+      });
+
+      // Teil 3
+      state.part3.forEach((task, i) => {
+        const card = document.getElementById(`p3-card-${i}`);
+        const badge = document.getElementById(`p3-badge-${i}`);
+        const note = document.getElementById(`p3-note-${i}`);
+        card.querySelectorAll(".mc-option").forEach((b) => {
+          b.disabled = true;
+          if (b.textContent === task.correctPhrase) b.classList.add("opt-correct");
+          else if (b.textContent === task.selected) b.classList.add("opt-wrong");
+        });
+
+        const h12 = task.h24 % 12 === 0 ? 12 : task.h24 % 12;
+        const explanation = task.h24 >= 13
+          ? `Hinweis: ${task.display} Uhr entspricht ${formatDigital12(h12, task.m)} Uhr im 12-Stunden-Format.`
+          : "";
+
+        if (task.selected === null) {
+          card.classList.add("state-unanswered");
+          badge.className = "status-badge none";
+          badge.textContent = "Nicht beantwortet (0 / 1)";
+          note.className = "correction-box bad";
+          note.textContent = `Richtige Lösung: ${task.correctPhrase}. ${explanation}`.trim();
+        } else if (task.selected === task.correctPhrase) {
+          parts[2].earned += 1;
+          card.classList.add("state-correct");
+          badge.className = "status-badge ok";
+          badge.textContent = "Richtig (1 / 1)";
+          note.className = "correction-box ok";
+          note.textContent = `Richtige Antwort: ${task.correctPhrase}.`;
+        } else {
+          card.classList.add("state-wrong");
+          badge.className = "status-badge bad";
+          badge.textContent = "Falsch (0 / 1)";
+          note.className = "correction-box bad";
+          note.textContent = `Deine Antwort: ${task.selected} | Richtige Lösung: ${task.correctPhrase}. ${explanation}`.trim();
+        }
+      });
+
+      // Teil 4
+      state.part4.forEach((task, i) => {
+        const card = document.getElementById(`p4-card-${i}`);
+        const badge = document.getElementById(`p4-badge-${i}`);
+        const note = document.getElementById(`p4-note-${i}`);
+        document.getElementById(`p4-play-${i}`).disabled = true;
+        document.getElementById(`p4-slow-${i}`).disabled = true;
+        card.querySelectorAll(".mc-option").forEach((b) => {
+          b.disabled = true;
+          if (b.textContent === task.correctStr) b.classList.add("opt-correct");
+          else if (b.textContent === task.selected) b.classList.add("opt-wrong");
+        });
+
+        if (task.selected === null) {
+          card.classList.add("state-unanswered");
+          badge.className = "status-badge none";
+          badge.textContent = "Nicht beantwortet (0 / 1)";
+          note.className = "correction-box bad";
+          note.textContent = `Gesprochen wurde: „${task.phrase}“ (${task.correctStr} Uhr).`;
+        } else if (task.selected === task.correctStr) {
+          parts[3].earned += 1;
+          card.classList.add("state-correct");
+          badge.className = "status-badge ok";
+          badge.textContent = "Richtig (1 / 1)";
+          note.className = "correction-box ok";
+          note.textContent = `Richtig: „${task.phrase}“ (${task.correctStr} Uhr).`;
+        } else {
+          card.classList.add("state-wrong");
+          badge.className = "status-badge bad";
+          badge.textContent = "Falsch (0 / 1)";
+          note.className = "correction-box bad";
+          note.textContent = `Deine Antwort: ${task.selected} | Gesprochen wurde: „${task.phrase}“ (${task.correctStr} Uhr).`;
+        }
+      });
+
+      // Teil 5
+      state.part5.forEach((task, i) => {
+        const card = document.getElementById(`p5-card-${i}`);
+        const badge = document.getElementById(`p5-badge-${i}`);
+        const note = document.getElementById(`p5-note-${i}`);
+        card.querySelectorAll(".mc-option").forEach((b) => {
+          b.disabled = true;
+          const val = b.dataset.val === "true";
+          if (val === task.correct) b.classList.add("opt-correct");
+          else if (val === task.selected) b.classList.add("opt-wrong");
+        });
+
+        const correctLabel = task.correct ? "Richtig" : "Falsch";
+        if (task.selected === null) {
+          card.classList.add("state-unanswered");
+          badge.className = "status-badge none";
+          badge.textContent = "Nicht beantwortet (0 / 1)";
+          note.className = "correction-box bad";
+          note.textContent = `Richtige Antwort: ${correctLabel}. ${task.explanation}`;
+        } else if (task.selected === task.correct) {
+          parts[4].earned += 1;
+          card.classList.add("state-correct");
+          badge.className = "status-badge ok";
+          badge.textContent = "Richtig (1 / 1)";
+          note.className = "correction-box ok";
+          note.textContent = `${correctLabel}. ${task.explanation}`;
+        } else {
+          card.classList.add("state-wrong");
+          badge.className = "status-badge bad";
+          badge.textContent = "Falsch (0 / 1)";
+          note.className = "correction-box bad";
+          note.textContent = `Richtige Antwort: ${correctLabel}. ${task.explanation}`;
+        }
+      });
+
+      // Gesamtergebnis
+      const totalEarned = parts.reduce((sum, p) => sum + p.earned, 0);
+      const totalMax = 30;
+      const percent = Math.round((totalEarned / totalMax) * 100);
+
+      // Payload für Google Sheets speichern
+      state.lastPayload = {
+        zeitstempel: timestamp,
+        name: state.studentName,
+        klasse: state.studentClass,
+        punkte: totalEarned,
+        maxPunkte: totalMax,
+        prozent: percent,
+        teil1: `${parts[0].earned}/${parts[0].max}`,
+        teil2: `${parts[1].earned}/${parts[1].max}`,
+        teil3: `${parts[2].earned}/${parts[2].max}`,
+        teil4: `${parts[3].earned}/${parts[3].max}`,
+        teil5: `${parts[4].earned}/${parts[4].max}`
+      };
+
+      // Reserve-Kopiertext vorbereiten
+      const manualLine = [
+        `Name: ${state.studentName}`,
+        `Klasse: ${state.studentClass || "-"}`,
+        `Punkte: ${totalEarned} / ${totalMax}`,
+        `Ergebnis: ${percent} %`,
+        `Datum: ${timestamp}`
+      ].join(" | ");
+      document.getElementById("manualCopyText").value = manualLine;
+
+      // Ergebnisseite anzeigen
+      document.getElementById("submitFooter").classList.add("hidden");
+      document.getElementById("hdrSubmitBtn").classList.add("hidden");
+      document.getElementById("resultSection").classList.remove("hidden");
+
+      document.getElementById("resName").textContent = state.studentName;
+      document.getElementById("resClass").textContent = state.studentClass || "-";
+      document.getElementById("resDate").textContent = dateStr;
+      document.getElementById("resTime").textContent = `${timeStr} Uhr`;
+      document.getElementById("resultPercentText").textContent = `${percent} %`;
+      document.getElementById("resultPointsText").textContent = `${totalEarned} von ${totalMax} Punkten`;
+
+      // Prozent-Ring animieren
+      const ring = document.getElementById("resultRingFg");
+      const circumference = 2 * Math.PI * 66;
+      ring.style.strokeDashoffset = circumference;
+      requestAnimationFrame(() => {
+        ring.style.strokeDashoffset = circumference * (1 - percent / 100);
+      });
+
+      // Balkenübersicht
+      const bd = document.getElementById("resultBreakdown");
+      bd.innerHTML = "";
+      parts.forEach((p) => {
+        const pct = Math.round((p.earned / p.max) * 100);
+        const row = document.createElement("div");
+        row.className = "breakdown-row";
+        row.innerHTML = `
+          <span>${p.name}</span>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%;"></div></div>
+          <span style="text-align:right;">${p.earned}/${p.max} (${pct} %)</span>
+        `;
+        bd.appendChild(row);
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* =========================================================
+       9. ERGEBNIS AN GOOGLE SHEETS SENDEN
+       ========================================================= */
+    async function sendResultToTeacher() {
+      if (state.sendInProgress || state.sentSuccess || !state.lastPayload) return;
+
+      const btn = document.getElementById("sendTeacherBtn");
+      const label = document.getElementById("sendTeacherLabel");
+      const statusBox = document.getElementById("sendStatusBox");
+      const copyWrap = document.getElementById("manualCopyWrap");
+
+      const url = (APPS_SCRIPT_URL || "").trim();
+      const isPlaceholder = !url || url === "HIER_DEINE_APPS_SCRIPT_WEB_APP_URL_EINFUEGEN" || !url.startsWith("https://");
+
+      if (isPlaceholder) {
+        statusBox.className = "notice-box";
+        statusBox.textContent = "Die Verbindung zu Google Sheets ist noch nicht eingerichtet. Bitte trage die Google Apps Script Web-App-URL in der Datei oben bei APPS_SCRIPT_URL ein.";
+        statusBox.classList.remove("hidden");
+        copyWrap.classList.remove("hidden");
+        copyWrap.open = true;
+        return;
+      }
+
+      state.sendInProgress = true;
+      btn.disabled = true;
+      label.textContent = "Wird gesendet...";
+      statusBox.classList.add("hidden");
+
+      try {
+        await fetch(url, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(state.lastPayload)
+        });
+
+        state.sendInProgress = false;
+        state.sentSuccess = true;
+        label.textContent = "Ergebnis gesendet";
+        statusBox.className = "notice-box success";
+        statusBox.textContent = "Das Ergebnis wurde erfolgreich an die Lehrkraft übermittelt.";
+        statusBox.classList.remove("hidden");
+      } catch (err) {
+        state.sendInProgress = false;
+        btn.disabled = false;
+        label.textContent = "Erneut senden";
+        statusBox.className = "notice-box error";
+        statusBox.textContent = "Das Ergebnis konnte wegen eines Netzwerkfehlers nicht gesendet werden. Bitte versuche es erneut oder kopiere die Ergebnisdaten unten.";
+        statusBox.classList.remove("hidden");
+        copyWrap.classList.remove("hidden");
+        copyWrap.open = true;
+      }
+    }
+
+    function copyManualText() {
+      const ta = document.getElementById("manualCopyText");
+      ta.select();
+      ta.setSelectionRange(0, 99999);
+      try {
+        document.execCommand("copy");
+        document.getElementById("copyConfirmMsg").classList.remove("hidden");
+      } catch (e) {
+        console.warn("Kopieren fehlgeschlagen:", e);
+      }
+    }
+
+    /* =========================================================
+       10. ABGABE-MODAL & EVENT-LISTENER
+       ========================================================= */
+    function handleSubmitRequest() {
+      if (state.submitted) return;
+      const open = getOpenTasks();
+      if (open.length === 0) {
+        gradeExam();
+        return;
+      }
+
+      const listEl = document.getElementById("modalOpenList");
+      listEl.innerHTML = "";
+      document.getElementById("modalDesc").textContent =
+        `Es sind noch ${open.length} von 26 Aufgaben unbeantwortet. Klicke auf eine Aufgabe, um direkt dorthin zu springen:`;
+
+      open.forEach((item) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = `Aufgabe ${item.label}`;
+        b.addEventListener("click", () => {
+          document.getElementById("confirmModal").classList.add("hidden");
+          const el = document.getElementById(item.id);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+        listEl.appendChild(b);
+      });
+
+      document.getElementById("confirmModal").classList.remove("hidden");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("startExamBtn").addEventListener("click", () => {
+        const nameInput = document.getElementById("studentNameInput");
+        const nameVal = nameInput.value.trim();
+        const nameErr = document.getElementById("nameError");
+
+        if (!nameVal) {
+          nameInput.classList.add("invalid");
+          nameErr.classList.remove("hidden");
+          nameInput.focus();
+          return;
+        }
+
+        nameInput.classList.remove("invalid");
+        nameErr.classList.add("hidden");
+
+        state.studentName = nameVal;
+        state.studentClass = document.getElementById("studentClassInput").value.trim();
+        state.submitted = false;
+        state.sentSuccess = false;
+
+        document.getElementById("hdrStudentName").textContent = state.studentName;
+        document.getElementById("startScreen").classList.add("hidden");
+        document.getElementById("stickyBar").classList.remove("hidden");
+        document.getElementById("examMain").classList.remove("hidden");
+
+        generateExam();
+        renderPart1();
+        renderPart2();
+        renderPart3();
+        renderPart4();
+        renderPart5();
+        updateProgress();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      document.getElementById("studentNameInput").addEventListener("input", () => {
+        document.getElementById("studentNameInput").classList.remove("invalid");
+        document.getElementById("nameError").classList.add("hidden");
+      });
+
+      document.getElementById("submitExamBtn").addEventListener("click", handleSubmitRequest);
+      document.getElementById("hdrSubmitBtn").addEventListener("click", handleSubmitRequest);
+
+      document.getElementById("modalBackBtn").addEventListener("click", () => {
+        document.getElementById("confirmModal").classList.add("hidden");
+      });
+      document.getElementById("modalSubmitBtn").addEventListener("click", () => {
+        document.getElementById("confirmModal").classList.add("hidden");
+        gradeExam();
+      });
+
+      document.getElementById("sendTeacherBtn").addEventListener("click", sendResultToTeacher);
+      document.getElementById("printResultBtn").addEventListener("click", () => window.print());
+      document.getElementById("copyManualBtn").addEventListener("click", copyManualText);
+
+      document.querySelectorAll(".nav-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          const target = document.getElementById(pill.dataset.jump);
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+    });
+  </script>
+</body>
+</html>
